@@ -25,6 +25,13 @@
   with_items: "{{ apache_mods_disabled }}"
   notify: restart apache
 
+- name: Disable Apache mods conf files.
+  ansible.builtin.file:
+    path: "{{ apache_server_root }}/mods-enabled/{{ item }}.conf"
+    state: absent
+  loop: "{{ apache_mods_disabled }}"
+  notify: restart apache
+
 - name: Enable Apache config.
   file:
     src: "{{ apache_server_root }}/conf-available/{{ item }}.conf"
